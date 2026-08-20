@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider, themeNoFlashScript } from "@/components/theme/ThemeProvider";
 import { getSiteSettings } from "@/lib/data";
 import { headlineCss } from "@/lib/fonts";
+import { Analytics } from "@vercel/analytics/next";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const FALLBACK_TITLE = "Maggie's Fan Fiction";
@@ -59,6 +60,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
